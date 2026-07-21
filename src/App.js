@@ -11,7 +11,7 @@ function App() {
   const [task,settask] = useState("");
 
   useEffect(()=>{
-    fetch("/todos")
+    fetch(`${process.env.REACT_APP_URL}/todos`)
     .then((rdata)=>rdata.json())
     .then((data)=>{
       gettodos(data.data)
@@ -23,7 +23,7 @@ const addtask = async()=>{
     seterror("please write something")
     return;
   }else{
-  const res = await fetch('/todos',{
+  const res = await fetch(`${process.env.REACT_APP_URL}/todos`,{
     method:"POST",
     headers:{
       "content-Type":"application/json"
@@ -43,7 +43,7 @@ const addtask = async()=>{
 
 
 const deletetodo = async(id)=>{
-  try{ await fetch(`/todos/${id}`,{
+  try{ await fetch(`${process.env.REACT_APP_URL}/todos/${id}`,{
     method:"DELETE"
   });
 
@@ -57,7 +57,7 @@ const deletetodo = async(id)=>{
 }
 
 const togglestatus = async(id,completed)=>{
-  await fetch(`/todos/${id}`,{
+  await fetch(`${process.env.REACT_APP_URL}/todos/${id}`,{
     method: "PUT",
     headers:{
       "content-type":"application/json"
